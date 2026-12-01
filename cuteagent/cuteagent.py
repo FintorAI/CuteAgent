@@ -459,7 +459,7 @@ You are an expert UI automation specialist. I will provide you with a detailed d
 
 **RESPONSE FORMAT:**
 {{
-    "thinking": "Step-by-step reasoning process for locating the element",
+    "reasoning": "Step-by-step reasoning process for locating the element",
     "visual_match": "What visual cues confirmed this is the right element",
     "text_verification": "Confirmation of any text content found",
     "spatial_verification": "Confirmation you're in the correct UI area",
@@ -489,8 +489,10 @@ Please analyze the screenshot and locate the element described above.
 			print("🤖 Sending screenshot to Claude for coordinate grounding...")
 			client = anthropic.Anthropic(api_key=key)
 			response = client.messages.create(
-				model="claude-sonnet-4-5-20250929",
+				model="claude-sonnet-5-5",
 				max_tokens=1500,
+				# Sonnet 5.5 thinks by default; content[0] would be a thinking block.
+				thinking={"type": "between_tools"},
 				messages=[
 					{
 						"role": "user",
